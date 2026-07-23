@@ -186,6 +186,9 @@ in {
         {
           class = "dont-repeat-yourself";
         }
+        {
+          class = "ShockR";
+        }
       ];
     };
 

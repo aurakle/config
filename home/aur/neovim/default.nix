@@ -206,6 +206,9 @@ in {
       nix = "nix";
       xaml = "xml";
       axaml = "xml";
+      fs = "fsharp";
+      fsx = "fsharp";
+      fsi = "fsharp";
     };
   };
 
@@ -296,6 +299,7 @@ in {
     dap-virtual-text.enable = true;
     fidget.enable = true;
     guess-indent.enable = true;
+    roslyn.enable = true;
 
     barbar = {
       enable = true;
@@ -400,6 +404,10 @@ in {
           enable = true;
         };
 
+        fsautocomplete = {
+          enable = true;
+        };
+
         rust_analyzer = {
           enable = true;
           installCargo = false;
@@ -492,8 +500,19 @@ in {
           };
         };
 
-        csharp_ls = {
+        roslyn = {
           enable = true;
+
+          settings = {
+            "csharp|inlay_hints" = {
+              csharp_enable_inlay_hints_for_implicit_object_creation = true;
+              csharp_enable_inlay_hints_for_implicit_variable_types = true;
+            };
+
+            "csharp|code_lens" = {
+              dotnet_enable_references_code_lens = true;
+            };
+          };
         };
 
         kotlin_language_server = {

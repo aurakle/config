@@ -12,7 +12,7 @@ let
     bristol
     x42-avldrums
     lsp-plugins
-    surge-XT
+    surge-xt
     vital
   ];
 in {

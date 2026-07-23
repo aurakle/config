@@ -153,14 +153,6 @@ in rec {
     gitnr
     aseprite
     krita
-    ardour
-    bristol
-    x42-avldrums
-    musescore
-    carla
-    openutau
-    yabridge
-    yabridgectl
     beyond-all-reason
     ffmpeg
     # pandoc
