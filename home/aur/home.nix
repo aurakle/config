@@ -16,7 +16,7 @@ let
     exec ${pkgs.polybarFull.out}/bin/polybar
   '';
   clickr-click = pkgs.writeShellScriptBin "clickr-click" ''
-    ${pkgs.aurakle.clickrtraining.out}/bin/clickrtraining click --addr clickertrain.ing --id $(cat "$1")
+    ${pkgs.aurakle.clickr.out}/bin/clickr click --id $(cat "$1")
   '';
   name = "aur";
   dir = "/home/${name}";
