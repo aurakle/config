@@ -68,6 +68,7 @@ in {
       (mkOnce "${qbittorrent.out}/bin/qbittorrent")
       (mkOnce "${blueman.out}/bin/blueman-applet")
       (mkOnce "${warpd.out}/bin/warpd --config ${./warpd.conf}")
+      (mkOnce "${aurakle.clickr.out}/bin/clickr")
       (mkOnce "${rclone.out}/bin/rclone mount AuraGDrive: ${dir}/CloudData/AuraGDrive")
     ]);
 
@@ -188,6 +189,9 @@ in {
         }
         {
           class = "ShockR";
+        }
+        {
+          class = "ClickR";
         }
       ];
     };

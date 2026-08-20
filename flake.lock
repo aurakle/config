@@ -25,18 +25,18 @@
     },
     "aurakle": {
       "inputs": {
-        "clickrtraining": "clickrtraining",
+        "clickr": "clickr",
         "flake-utils": "flake-utils_2",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1780481706,
-        "narHash": "sha256-uLQrkVAECYCXXkJp0lrg1pJHY62IDsLN4anqDNX1PIo=",
+        "lastModified": 1787184749,
+        "narHash": "sha256-rHrTKTPEoZLr+3+rTABKurQ8iZXzgNHeX0UqlK7dN/g=",
         "owner": "aurakle",
         "repo": "nurpkgs",
-        "rev": "409bee2c2558e796e1a0b0ac60fb763811251495",
+        "rev": "12f0ab676e7a8c11fb3a2e4a3f6bae5580dc2114",
         "type": "github"
       },
       "original": {
@@ -66,7 +66,7 @@
         "type": "github"
       }
     },
-    "clickrtraining": {
+    "clickr": {
       "inputs": {
         "flake-utils": "flake-utils",
         "nixpkgs": [
@@ -75,17 +75,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1754750319,
-        "narHash": "sha256-/4YzbWmBCb039GL6Jef7tEsTSh11bCJreHEZZKeLvRo=",
-        "owner": "enjarai",
-        "repo": "clickrtraining",
-        "rev": "43be3c138f8f2d60099d1071aeb646b436df9c12",
-        "type": "github"
+        "lastModified": 1787184504,
+        "narHash": "sha256-+joyhlycw6ij+UU4/bqiO2kAN771FrcrGJW7EpJCOLE=",
+        "ref": "refs/heads/mistress",
+        "rev": "907eb2f2bf9d3596f0bac7343efb640d45b2cbd7",
+        "revCount": 62,
+        "type": "git",
+        "url": "https://codeberg.org/trans-fish/clickr.git"
       },
       "original": {
-        "owner": "enjarai",
-        "repo": "clickrtraining",
-        "type": "github"
+        "type": "git",
+        "url": "https://codeberg.org/trans-fish/clickr.git"
       }
     },
     "darwin": {

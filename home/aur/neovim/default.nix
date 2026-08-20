@@ -203,6 +203,7 @@ in {
     };
 
     extension = {
+      mkr = "mkr";
       nix = "nix";
       xaml = "xml";
       axaml = "xml";

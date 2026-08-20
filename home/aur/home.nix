@@ -15,9 +15,6 @@ let
     ${pkgs.polybarFull.out}/bin/polybar-msg cmd quit
     exec ${pkgs.polybarFull.out}/bin/polybar
   '';
-  clickr-listen = pkgs.writeShellScriptBin "clickr-listen" ''
-    ${pkgs.aurakle.clickrtraining.out}/bin/clickrtraining listen --addr clickertrain.ing --id $(cat "$1")
-  '';
   clickr-click = pkgs.writeShellScriptBin "clickr-click" ''
     ${pkgs.aurakle.clickrtraining.out}/bin/clickrtraining click --addr clickertrain.ing --id $(cat "$1")
   '';
@@ -354,6 +351,13 @@ in rec {
         hash = "sha256-Yb6meF5TTVAL7JugPH/znvHhn588pF5g1luFW8YYA7U=";
       };
 
+      scp = fetchFromGitHub {
+        owner = "sayanarijit";
+        repo = "scp.xplr";
+        rev = "578bfd6bd379b113ce63bb0f73658eef2594c817";
+        hash = "sha256-E/a1JQX7cKOWpPcEFvew3LDLTCyHwXfbTNDtNw2WiXY=";
+      };
+
       dua-cli = fetchFromGitHub {
         owner = "sayanarijit";
         repo = "dua-cli.xplr";
@@ -403,6 +407,8 @@ in rec {
         mode = "default",
         key = "Z",
       })
+
+      require("scp").setup()
 
       require("trash-cli").setup({
 
@@ -515,20 +521,6 @@ in rec {
       Service = {
         ExecStart = "${lib.getExe pkgs.aurakle.trim-generations} 3 0 home-manager";
         StandardInputText = "y\n";
-      };
-    };
-
-    clickrtraining = {
-      Unit = {
-        Description = "clickrtraining client";
-      };
-
-      Install = {
-        WantedBy = [ "default.target" ];
-      };
-
-      Service = {
-        ExecStart = "${clickr-listen.out}/bin/clickr-listen self.clickr";
       };
     };
   };
