@@ -32,11 +32,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787184749,
-        "narHash": "sha256-rHrTKTPEoZLr+3+rTABKurQ8iZXzgNHeX0UqlK7dN/g=",
+        "lastModified": 1787185874,
+        "narHash": "sha256-1K7g5o/aSoGHkAPAvtEA3G9M/hOPHyyvUi3I3t6EaXg=",
         "owner": "aurakle",
         "repo": "nurpkgs",
-        "rev": "12f0ab676e7a8c11fb3a2e4a3f6bae5580dc2114",
+        "rev": "149a7f85658a19099911f0b340d71efaf546cd75",
         "type": "github"
       },
       "original": {
@@ -75,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787184504,
-        "narHash": "sha256-+joyhlycw6ij+UU4/bqiO2kAN771FrcrGJW7EpJCOLE=",
+        "lastModified": 1787185847,
+        "narHash": "sha256-K3wHxMXCHhF2xHX1qmuCJzP5K0gh7p3WcUQe3jrw3Dw=",
         "ref": "refs/heads/mistress",
-        "rev": "907eb2f2bf9d3596f0bac7343efb640d45b2cbd7",
-        "revCount": 62,
+        "rev": "ffc671ca1e48e92af4649e54e0a9f8d31325ec3c",
+        "revCount": 63,
         "type": "git",
         "url": "https://codeberg.org/trans-fish/clickr.git"
       },

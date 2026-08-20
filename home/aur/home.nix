@@ -41,6 +41,7 @@ in rec {
   home.packages = [
     sswitcher
   ] ++ (with pkgs.aurakle; [
+    clickr
     i3lock-blurred
     aonsoku
     # EternalModManager
