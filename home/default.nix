@@ -6,6 +6,7 @@ inputs@{ nixpkgs
 , home-manager
 , nixvim
 , catppuccin
+, moonlight
 , ... }:
 
 system: let
@@ -18,6 +19,11 @@ system: let
       nur.overlays.default
       fjord.overlays.default
       (final: prev: {
+        discord = prev.discord.override {
+          withMoonlight = true;
+          moonlight = moonlight.packages.${pkgs.system}.moonlight;
+        };
+
         wine = prev.wineWowPackages.stable;
 
         unstable = import nixpkgs-unstable {
@@ -38,6 +44,7 @@ in {
       ./aur
       nixvim.homeManagerModules.default
       catppuccin.homeModules.catppuccin
+      #moonlight.homeModules.default
     ];
   };
 }

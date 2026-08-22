@@ -43,7 +43,6 @@ in rec {
   ] ++ (with pkgs.aurakle; [
     clickr
     i3lock-blurred
-    aonsoku
     # EternalModManager
   ]) ++ (with pkgs; [
     (writeShellScriptBin "recon-gdrive" ''
@@ -95,17 +94,17 @@ in rec {
     (writeShellScriptBin "mcdev-open-all" ''
       nvim $(find src/main/java -type f) $(find src/client/java -type f)
     '')
-    (unstable.vesktop.overrideAttrs (old: {
-      postFixup = old.postFixup + ''
-        wrapProgram $out/bin/vesktop --add-flags \"--disable-features=WebRtcAllowInputVolumeAdjustment\"
-      '';
-    }))
+    #(unstable.vesktop.overrideAttrs (old: {
+    #  postFixup = old.postFixup + ''
+    #    wrapProgram $out/bin/vesktop --add-flags \"--disable-features=WebRtcAllowInputVolumeAdjustment\"
+    #  '';
+    #}))
     (edhm-ui.overrideAttrs (old: rec {
-      version = "3.0.67";
+      version = "3.0.70";
 
       src = fetchzip {
         url = "https://github.com/BlueMystical/EDHM_UI/releases/download/v${version}/edhm-ui-v3-linux-x64.zip";
-        hash = "sha256-JhWHub1YmdSJXZcyOK97/5TnBsKVN0dg7nwqg0EP7H8=";
+        hash = "sha256-jAvUWrjQl8dmXxd99ONYqgdnPkzDQwdSEf8ar2nLEds=";
       };
     }))
 #    (blockbench.overrideAttrs (old: rec {
@@ -130,6 +129,7 @@ in rec {
 #    }))
     edmarketconnector
     fjordlauncher
+    aonsoku
     # unstable.neovide
     unstable.olympus
     signal-desktop

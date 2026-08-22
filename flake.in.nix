@@ -20,6 +20,7 @@
     agenix = dep "github:ryantm/agenix";
     home-manager = dep "github:nix-community/home-manager/release-${version}";
     catppuccin = dep "github:catppuccin/nix/release-${version}";
+    moonlight = dep "github:moonlight-mod/moonlight";
   };
 
   outputs = inputs@{ flake-utils, ... }:

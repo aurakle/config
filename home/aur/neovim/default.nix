@@ -417,6 +417,10 @@ in {
           settings = {
             checkOnSave = false;
 
+            cargo = {
+              features = "all";
+            };
+
             completion = {
               autoimport = {
                 enable = true;
@@ -501,8 +505,8 @@ in {
           };
         };
 
-        roslyn = {
-          enable = true;
+        roslyn_ls = {
+          #enable = true;
 
           settings = {
             "csharp|inlay_hints" = {
