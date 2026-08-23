@@ -129,6 +129,7 @@ in rec {
 #    }))
     edmarketconnector
     fjordlauncher
+    discord
     aonsoku
     # unstable.neovide
     unstable.olympus
