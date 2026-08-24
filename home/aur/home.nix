@@ -82,6 +82,9 @@ in rec {
         fi
       done
     '')
+    (writeShellScriptBin "eclipse-mat" ''
+      ${eclipse-mat.out}/bin/eclipse-mat -vmargs -Xmx6g -XX:-UseGCOverheadLimit
+    '')
     (writeShellScriptBin "rec-sed" ''
       find ./ -type f -exec sed -i -e "$1" {} \;
     '')
