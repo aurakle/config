@@ -48,7 +48,7 @@ in {
       mkOnce = command: mkCmd command false;
     in [
       (mkAlways "${pbar-start.out}/bin/launch")
-      (mkOnce "${sswitcher.out}/bin/sswitcher")
+      #(mkOnce "${sswitcher.out}/bin/sswitcher")
     ] ++ (with pkgs; [
       (if use-animated-background
         then mkAlways "${video-bg.out}/bin/i3-bg"
