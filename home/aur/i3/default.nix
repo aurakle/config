@@ -247,6 +247,9 @@ in {
     assigns = {
       "1" = [
         {
+          class = "discord";
+        }
+        {
           class = "vesktop";
         }
       ];

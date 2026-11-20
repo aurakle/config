@@ -103,11 +103,11 @@ in rec {
     #  '';
     #}))
     (edhm-ui.overrideAttrs (old: rec {
-      version = "3.0.70";
+      version = "3.0.72";
 
       src = fetchzip {
         url = "https://github.com/BlueMystical/EDHM_UI/releases/download/v${version}/edhm-ui-v3-linux-x64.zip";
-        hash = "sha256-jAvUWrjQl8dmXxd99ONYqgdnPkzDQwdSEf8ar2nLEds=";
+        hash = "sha256-bpYNl/I2T3sNbhjqqbYXo7c8JWi9tUBBDX/aRSIz+rA=";
       };
     }))
 #    (blockbench.overrideAttrs (old: rec {
@@ -130,7 +130,39 @@ in rec {
 #
 #      npmBuildScript = "bundle";
 #    }))
-    edmarketconnector
+    (edmarketconnector.overrideAttrs (let
+      pythonEnv = python3.buildEnv.override {
+        extraLibs = with python3.pkgs; [
+          tkinter
+          requests
+          pillow
+          (watchdog.overrideAttrs {
+            disabledTests = [
+              "test_select_fd" # Avoid `Too many open files` error. See https://github.com/gorakhargosh/watchdog/issues/1095
+            ];
+          })
+          semantic-version
+          psutil
+          tomli-w
+          sqlalchemy
+        ];
+      };
+    in old: {
+      installPhase = ''
+        runHook preInstall
+
+        mkdir -p $out/share/icons/hicolor/512x512/apps/
+        ln -s ${old.src}/io.edcd.EDMarketConnector.png $out/share/icons/hicolor/512x512/apps/io.edcd.EDMarketConnector.png
+
+        mkdir -p "$out/share/applications/"
+        ln -s "${old.src}/io.edcd.EDMarketConnector.desktop" "$out/share/applications/"
+
+        makeWrapper ${pythonEnv}/bin/python $out/bin/edmarketconnector \
+          --add-flags "${old.src}/EDMarketConnector.py"
+
+        runHook postInstall
+      '';
+    }))
     fjordlauncher
     discord
     aonsoku
@@ -157,6 +189,7 @@ in rec {
     krita
     beyond-all-reason
     ffmpeg
+    goldendict-ng
     # pandoc
     miktex
     fastfetch
@@ -258,9 +291,7 @@ in rec {
       alias ..='cd ..'
       alias ls='ls -lav --color=auto --ignore=..'
       alias l='ls -lav --color=auto --ignore=.. | grep '
-      alias invidtui="invidtui --close-instances"
-      alias miniarch="~/connect aurora nova711.asuscomm.com"
-      alias update-clean="home-clean && sys-clean && sys-switch && switch"
+      alias miniarch="ssh aur@1.1.1.82 -p 24024"
 
       alias nix-shell="nix-shell --log-format bar-with-logs"
       alias nix-build="nix-build --log-format bar-with-logs"
@@ -642,9 +673,14 @@ in rec {
         "version" : 1
       }
     '';
+    ".npmrc".text = ''
+      prefix=''${HOME}/.npm-packages
+    '';
   } // ((a: lib.attrsets.concatMapAttrs (k: { generator, config, ... }: mkConf k (generator.generate (builtins.baseNameOf k) config)) a) {
     "lazygit/config.yml" = yaml {
       git = {
+        overrideGpg = true;
+
         mainBranches = [
           "mistress"
           "master"
@@ -715,7 +751,8 @@ in rec {
     GAMES = "$HOME/Games";
     APPS = "$HOME/Apps";
 
-    PATH = "$PATH:$HOME/.bin:$HOME/.local/bin:$GAMES:$APPS:$HOME/.cargo/bin:$HOME/.nix-profile/bin:/var/lib/snapd/snap/bin:$HOME/.dotnet/tools";
+    PATH = "$PATH:$HOME/.bin:$HOME/.npm-packages/bin:$HOME/.local/bin:$GAMES:$APPS:$HOME/.cargo/bin:$HOME/.nix-profile/bin:/var/lib/snapd/snap/bin:$HOME/.dotnet/tools";
+    NODE_PATH = "$HOME/.npm-packages/lib/node_modules";
 
     EDITOR = "${editor}";
     BROWSER = "${browser}";

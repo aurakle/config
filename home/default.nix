@@ -19,10 +19,10 @@ system: let
       nur.overlays.default
       fjord.overlays.default
       (final: prev: {
-        discord = prev.discord.override {
-          withMoonlight = true;
-          moonlight = moonlight.packages.${pkgs.system}.moonlight;
-        };
+        #discord = prev.discord.override {
+        #  withMoonlight = true;
+        #  moonlight = moonlight.packages.${pkgs.system}.moonlight;
+        #};
 
         wine = prev.wineWowPackages.stable;
 
