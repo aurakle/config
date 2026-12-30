@@ -97,11 +97,11 @@ in rec {
     (writeShellScriptBin "mcdev-open-all" ''
       nvim $(find src/main/java -type f) $(find src/client/java -type f)
     '')
-    #(unstable.vesktop.overrideAttrs (old: {
-    #  postFixup = old.postFixup + ''
-    #    wrapProgram $out/bin/vesktop --add-flags \"--disable-features=WebRtcAllowInputVolumeAdjustment\"
-    #  '';
-    #}))
+    (unstable.vesktop.overrideAttrs (old: {
+      postFixup = old.postFixup + ''
+        wrapProgram $out/bin/vesktop --add-flags \"--disable-features=WebRtcAllowInputVolumeAdjustment\"
+      '';
+    }))
     (edhm-ui.overrideAttrs (old: rec {
       version = "3.0.72";
 
